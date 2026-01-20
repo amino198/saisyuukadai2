@@ -24,7 +24,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY')
 
 DEBUG = os.environ.get('DEBUG')
 
-ALLOWED_HOSTS = ['saisyuukadai-d5nv.onrender.com',  
+ALLOWED_HOSTS = ['https://saisyuukadai2.onrender.com',  
     'localhost',
     '127.0.0.1']
 
@@ -113,8 +113,8 @@ STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
-ALLOWED_HOSTS = ['saisyuukadai-d5nv.onrender.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['https://saisyuukadai2.onrender.com', 'localhost', '127.0.0.1']
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://saisyuukadai-d5nv.onrender.com'
+    'https://saisyuukadai2.onrender.com'
 ]
