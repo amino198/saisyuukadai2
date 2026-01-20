@@ -1,6 +1,7 @@
+import os
+from dotenv import load_dotenv
 from django.shortcuts import render
 from google import genai 
-import os
 
 def recipe_view(request):
     common_seasonings = ["塩", "砂糖", "醤油", "味噌", "マヨネーズ", "ケチャップ", 
@@ -13,8 +14,9 @@ def recipe_view(request):
         
         selected_seasonings = request.POST.getlist("seasonings")
         seasonings_str = ", ".join(selected_seasonings) if selected_seasonings else "特になし（基本調味料のみ）"
-
-        client = genai.Client(api_key="AIzaSyCVmeqXPNM3eB-0G3ErCT6rU_w1zysa4Mc")
+        load_dotenv()
+        API_KEY = os.getenv("GEMINI_API_KEY")
+        client = genai.Client(api_key=API_KEY)
         model_id = "models/gemini-2.5-flash"
 
         mood_instruction = "" 
